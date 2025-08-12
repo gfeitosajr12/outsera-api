@@ -8,6 +8,7 @@ type ProducerWin = {
 
 export class SqliteMovieRepository implements IMoviesRepository {
   constructor(private readonly db: sqlite3.Database) {}
+
   async findProducerAwardIntervals(): Promise<{ min: ProducerAwardResponse[]; max: ProducerAwardResponse[] }> {
     const sql = `
       SELECT
@@ -27,13 +28,11 @@ export class SqliteMovieRepository implements IMoviesRepository {
     `;
 
     const rows = await this.all<{ producer: string; year: number }>(sql);
-
     const producerMap = new Map<string, number[]>();
     rows.forEach(({ producer, year }) => {
       if (!producerMap.has(producer)) producerMap.set(producer, []);
       producerMap.get(producer)!.push(year);
     });
-
     const intervals: ProducerAwardResponse[] = [];
     producerMap.forEach((years, producer) => {
       years.sort((a, b) => a - b);
@@ -46,13 +45,10 @@ export class SqliteMovieRepository implements IMoviesRepository {
         });
       }
     });
-
     const minInterval = Math.min(...intervals.map((i) => i.interval));
     const maxInterval = Math.max(...intervals.map((i) => i.interval));
-
     const min = intervals.filter((i) => i.interval === minInterval);
     const max = intervals.filter((i) => i.interval === maxInterval);
-
     return { min, max };
   }
 

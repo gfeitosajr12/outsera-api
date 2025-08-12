@@ -1,4 +1,3 @@
-// src/interfaces/http/controllers/producer-controller.ts
 import { NextFunction, Request, Response } from 'express';
 import { GetProducerAwardIntervalsUseCase } from '../../../application/get-producer-award-intervals.usecase';
 import { IMoviesRepository } from '../../../ports/movies-repository.port';

@@ -10,14 +10,7 @@ Esta aplicação é uma API RESTful que permite consultar os intervalos de prêm
 
 ## **Instalação**
 
-1. Clone o repositório:
-
-```bash
-git clone <URL_DO_REPOSITORIO>
-cd <NOME_DO_REPOSITORIO>
-```
-
-2. Instale as dependências:
+1. Instale as dependências:
 
 ```bash
 npm install
@@ -25,15 +18,15 @@ npm install
 yarn install
 ```
 
-3. Inicie o servidor:
+2. Inicie o servidor:
 
 ```bash
-npm start
+npm start ou npm run start:dev
 # ou
-yarn start
+yarn start ou yarn run start:dev
 ```
 
-4. Acesse a API em `http://localhost:3000`.
+3. Acesse a API em `http://localhost:3000`.
 
 ## **Endpoints**
 
